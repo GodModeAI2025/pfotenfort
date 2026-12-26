@@ -94,6 +94,10 @@ Kühleres Himmelslicht trennt die Figuren vom warmen Sand. Der engere Blickwinke
 
 ### Wiederholbare Prüfung
 
+Prüfe das Querformat auch mit eingeblendeter Safari-Leiste. Bei 852 × 283 Pixeln bleiben links und rechts je 59 Pixel und unten 20 Pixel für den Geräterand frei. Kontrolliere die Bildschirme in beiden Drehrichtungen.
+
+Drehe das Gerät nach dem Start. Prüfe, dass der Spielhinweis und im Duell die Anzeige für den zweiten Platz die Steuerung frei lassen.
+
 Einmal kurz klicken und den Einzelschuss zählen. Beim Turmsprung lenken, gleichzeitig nach unten zielen und beim Loslassen das Dauerfeuer beenden.
 
 Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
