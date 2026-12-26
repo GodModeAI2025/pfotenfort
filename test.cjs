@@ -91,6 +91,16 @@ async function route({p,play,advance,shot,inspect,keys}){
   assert.match(end.hud,/30/);assert.ok(+await p.locator('#hits').textContent()>=1);
 }
 async function stress({p,play,advance,inspect}){
+  // Der komplette Klick liegt zwischen zwei Bildern. Nur die eigene Figur feuert so früh.
+  await p.evaluate(()=>{
+    const create=AudioContext.prototype.createOscillator;
+    window.shots=0;
+    AudioContext.prototype.createOscillator=function(...args){
+      window.shots++;return create.apply(this,args);
+    };
+  });
+  await p.mouse.click(588,260);await advance(1);
+  assert.equal(await p.evaluate(()=>window.shots),1,'Kurzer Klick löst genau einen Schuss aus');
   await p.mouse.move(592,289);await p.mouse.down();await play(52,'a');await p.mouse.up();
   await play(194);assert.equal((await inspect()).phase,'playing');
 }

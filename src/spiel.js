@@ -68,8 +68,8 @@ function crate(x,z,n){
   covers.push({x,z,h:n*1.409});
 }
 function beach(){
-  world({top:'#0397e6',horizon:'#fff1ab',ground:'#f59c77',light:'#fffbe3',ambient:'#e6f4ff',sun:[-42,55,18],power:2.94,hemi:1.55,reflect:0,
-    density:.0121,fog:'#a3ecff',shadow:29,map:1024,far:420});
+  world({top:'#0397e6',horizon:'#fff1ab',ground:'#f59c77',light:'#fffbe3',ambient:'#cce2ff',sun:[-42,55,18],power:3.16,hemi:1.28,reflect:0,
+    density:.0097,fog:'#8cdfff',shadow:29,map:1024,far:420});
   const sand=paint(512,512,(c,w,h)=>{
     c.fillStyle='#ffca6c';c.fillRect(0,0,w,h);
     for(let i=0;i<14;i++){
@@ -239,7 +239,7 @@ function command(a,dt){
     pitch=clamp(pitch+pointer.dy*.94,-1.08,.87);
   }else if(!held('KeyI','KeyK'))pitch=damp(pitch,a.pos.y>2?-.441:-.104,3.98,dt);
   pitch=clamp(pitch+(held('KeyI')-held('KeyK'))*dt*1.5,-1.08,.87);
-  return [go,side,yaw,pitch,+tap('Space'),+(held('KeyJ','Enter')||tap('KeyJ','Enter')||pointer.down)];
+  return [go,side,yaw,pitch,+tap('Space'),+(held('KeyJ','Enter')||tap('KeyJ','Enter'))];
 }
 function pilot(a,dt){
   const [go,side,yaw,pitch,jump,trigger]=a.id===0?command(a,dt):state.frame-lastSeen<24?remote:[0,0,remote[2],remote[3],0,0];
@@ -346,7 +346,7 @@ function draw(dt,t){
     }
     dt=0;
   }
-  view(eye,at,(intro?56:70+4.32*p.moving+1.54*p.kick)+(small?9:0),dt,17,shake*.065);
+  view(eye,at,(intro?53:67+3.68*p.moving+1.35*p.kick)+(small?9:0),dt,17,shake*.065);
   canopy.visible=!intro&&state.phase!=='ending';
   canopy.position.set((small?.052:.35)+.017*sin(p.step)*p.moving,-.074-.037*p.kick-.026*abs(cos(p.step))*p.moving-.38*smooth(0,.28,p.out),-.272+.058*p.kick);
   canopy.rotation.y=small?.221:.428;
@@ -459,7 +459,7 @@ const duo={
 run({duo,id:'pfotenfort',title:'Pfoten\nfort!',over:'Piratenbucht   /   Sechs gegen sechs',start:'Zum Turm',
   text:'Sechs Katzen, sechs Hunde, jede Menge Farbe. Wer zuerst 30 Treffer landet, gewinnt.',
   aside:'Spring vom Holzturm. Wenn dein Visier gelb wird, ist ein Hund in Reichweite.',
-  keys:'WASD   Laufen     Q / E   Drehen     ␣   Sprung     J oder Klick   Farbe',
-  phone:'Links laufen. Rechts ziehen zum Zielen und Schießen. Mit Sprung vom Turm abheben.',
-  actions:[['KeyJ','Farbe','J'],['Space','Sprung','␣']],victory:'Katzen gewinnen',loss:'Hunde gewinnen',
+  controls:[['WASD','Laufen'],['J / Klick','Farbe schießen'],['Maus ziehen','Zielen und schießen'],['Q / E','Links und rechts drehen'],['I / K','Höher und tiefer zielen'],['Leertaste','Springen']],
+  phone:'Links laufen. Rechts ziehen zum Zielen und Schießen. Mit „Sprung“ vom Turm abheben.',
+  mouseKey:'KeyJ',actions:[['KeyJ','Farbe','J'],['Space','Sprung','␣']],victory:'Katzen gewinnen',loss:'Hunde gewinnen',
   setup,reset,tick,draw,overlay,render:linework(1.44)});

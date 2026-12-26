@@ -75,3 +75,33 @@ Prüfe vor eigener Physik, Gelände, Navigation oder Effekten geeignete Biblioth
 Die Probe geht vom Sprung über den Farbtreffer bis zum Spielstand 30 zu 21. Beim Treffer müssen Schütze und Ziel zugleich in der Luft sein. Nach dem Neustart werden auch die Maus und die Bewegung getestet. Beim Sprung vom Holzturm trifft die Katze einen ebenfalls springenden Hund mit violetter Farbe. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Im Einzelspiel treffen die Computerfiguren ihre Wahl nach Entfernung. Im Teamspiel nutzen sie für Umwege um Kisten zusätzlich die vorberechneten Richtungen aus Recast. Die Zielhilfe berücksichtigt die Bewegung eines nahen Hundes, Deckung kann den Ball trotzdem abfangen.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Verteidige als Katze das Strandfort. Spring vom Turm und triff die Gegner mit Farbe. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+WASD – Laufen · J / Klick – Farbe schießen · Maus ziehen – Zielen und schießen · Q / E – Links und rechts drehen · I / K – Höher und tiefer zielen · Leertaste – Springen
+
+Links laufen. Rechts ziehen zum Zielen und Schießen. Mit „Sprung“ vom Turm abheben.
+
+### Was sich im Spiel gezeigt hat
+
+Ein kurzer Mausklick kann vollständig zwischen zwei Bildern liegen. Er bleibt bis zum nächsten Spielschritt gespeichert und löst genau einen Farbschuss aus.
+
+Kühleres Himmelslicht trennt die Figuren vom warmen Sand. Der engere Blickwinkel macht beim Sprung mehr vom Ziel erkennbar.
+
+### Wiederholbare Prüfung
+
+Einmal kurz klicken und den Einzelschuss zählen. Beim Turmsprung lenken, gleichzeitig nach unten zielen und beim Loslassen das Dauerfeuer beenden.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 5 von 12, Spielschritt 69 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Pfotenfort vor der Änderung](bilder/steuerung-vorher.jpg) | ![Pfotenfort nach der Änderung](bilder/steuerung-nachher.jpg) |

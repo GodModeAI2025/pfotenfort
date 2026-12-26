@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/pfotenfort/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Am Strand streiten sechs Katzen und sechs Hunde um das Fort. Du spielst eine Katze aus der Ichperspektive, der Browser übernimmt die anderen elf. Treffer lassen die Tiere kurz auf dem Sand sitzen. Sie schütteln die Farbe ab und spielen weiter. Das erste Team mit 30 Punkten gewinnt.
 
 ## Start und Steuerung
